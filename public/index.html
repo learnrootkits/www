@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn Rootkits</title>
+<meta name="description" content="Build a Linux kernel rootkit, then learn to catch it. A free, open source book with 35 exercises that run in a virtual machine.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15161a" media="(prefers-color-scheme: dark)">
+<script>
+// Runs before the page is drawn, so that it never flashes in the wrong theme. The system decides until the visitor does.
+const system = matchMedia('(prefers-color-scheme: dark)');
+let saved; try { saved = localStorage.theme; } catch {}
+function setTheme(theme) {
+	document.documentElement.dataset.theme = theme;
+	for (const meta of document.querySelectorAll('[name=theme-color]')) meta.content = theme === 'dark' ? '#15161a' : '#ffffff';
+	document.querySelector('.theme')?.setAttribute('aria-label', theme === 'dark' ? 'Use the light theme' : 'Use the dark theme');
+}
+const current = () => saved === 'light' || saved === 'dark' ? saved : system.matches ? 'dark' : 'light';
+setTheme(current());
+system.addEventListener('change', () => setTheme(current()));
+</script>
+<link rel="canonical" href="https://learnrootkits.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://learnrootkits.com/">
+<meta property="og:title" content="Learn Rootkits">
+<meta property="og:description" content="Build a Linux kernel rootkit, then learn to catch it.">
+<meta property="og:image" content="https://learnrootkits.com/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://learnrootkits.com/card.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="wrap">
+	<a class="home" href="/" aria-label="Learn Rootkits, home"><svg viewBox="2 2 28 28" aria-hidden="true"><path class="k" d="M10.5 3H15L11.5 29H7ZM21 3H25.5L22 29H17.5Z"/><path class="r" d="M4.5 9.5H29.5L29 13.5H4ZM3 18.5H28L27.5 22.5H2.5Z"/></svg></a>
+	<nav aria-label="Main">
+		<a href="https://book.learnrootkits.com/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C10 4.500 6.500 4 3 4V19C6.500 19 10 19.500 12 21C14 19.500 17.500 19 21 19V4C17.500 4 14 4.500 12 6ZV21"/></svg><span>Book</span></a>
+		<a href="https://rootkitlings.com/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500 20.500 7V17L12 21.500 3.500 17V7ZM3.500 7 12 11.500 20.500 7M12 11.500V21.500"/></svg><span>Exercises</span></a>
+		<a href="https://github.com/learnrootkits"><svg class="solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a>
+		<button class="theme" type="button">
+			<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600 19 19M5 19l1.400-1.400M17.600 6.400 19 5"/></svg>
+			<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg>
+		</button>
+	</nav>
+</header>
+
+<main class="wrap">
+	<h1>Learn Rootkits</h1>
+	<p class="tagline">Build a Linux kernel rootkit, then learn to catch it. <span class="soft">Free and open source.</span></p>
+	<div class="cards">
+	<a class="card" href="https://book.learnrootkits.com/">
+		<div class="art"><svg class="book" viewBox="-160 -55 370 235" aria-hidden="true"><g stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round"><path d="M0.0,-6.2L192.2,89.9L192.2,96.1L49.6,167.4L-142.6,71.3L-142.6,65.1Z" fill="var(--paper)" stroke-width="5"/><path d="M-142.6,65.1L49.6,161.2L192.2,89.9" fill="none" stroke-width="2.4"/><path d="M49.6,161.2L49.6,167.4" fill="none" stroke-width="2.4"/><path d="M-7.4,-34.4L177.3,58.0L177.3,89.9L42.2,157.4L-142.6,65.1L-142.6,33.2Z" fill="var(--paper)" stroke-width="5"/><path d="M-142.6,33.2L42.2,125.6L177.3,58.0" fill="none" stroke-width="2.4"/><path d="M42.2,125.6L42.2,157.4" fill="none" stroke-width="2.4"/><path d="M177.3,83.5L42.2,151.1" fill="none" stroke-width="1.6"/><path d="M177.3,77.1L42.2,144.7" fill="none" stroke-width="1.6"/><path d="M177.3,70.7L42.2,138.3" fill="none" stroke-width="1.6"/><path d="M177.3,64.4L42.2,131.9" fill="none" stroke-width="1.6"/><path d="M-142.6,71.3L49.6,167.4L49.6,123.0L-142.6,26.9Z" fill="var(--red)" stroke-width="5"/><g transform="translate(-142.6 33.2)"><g class="cover"><g transform="translate(142.6 -33.2)"><path d="M0.0,-44.4L192.2,51.7L192.2,58.0L49.6,129.3L-142.6,33.2L-142.6,26.9Z" fill="var(--paper)" stroke-width="5"/><path d="M-142.6,26.9L49.6,123.0L192.2,51.7" fill="none" stroke-width="2.4"/><path d="M49.6,123.0L49.6,129.3" fill="none" stroke-width="2.4"/><g stroke="none" transform="matrix(2.989 -1.495 2.989 1.495 24.8 39.3) translate(-16 -16)"><path fill="var(--ink)" d="M10.5 3H15L11.5 29H7ZM21 3H25.5L22 29H17.5Z"/><path fill="var(--red)" d="M4.5 9.5H29.5L29 13.5H4ZM3 18.5H28L27.5 22.5H2.5Z"/></g></g></g></g></g></svg></div>
+		<div class="say"><h2>The Rootkit Book <svg class="go" viewBox="0 0 17 14" aria-hidden="true"><path d="M1 7H15M9 1L15 7L9 13"/></svg></h2><p>See exactly how a rootkit changes the kernel.</p><p class="soft">Start here if the kernel is new to you.</p></div>
+	</a>
+	<a class="card" href="https://rootkitlings.com/">
+		<div class="art"><svg class="cube" viewBox="-150 -180 300 330" aria-hidden="true"><g stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round"><path d="M0.0,-79.7L71.3,-44.1L71.3,35.6L0.0,71.3L-71.3,35.6L-71.3,-44.1Z" fill="var(--paper)" stroke-width="5"/><path d="M-71.3,-44.1L0.0,-8.4L71.3,-44.1" fill="none" stroke-width="2.4"/><path d="M0.0,-8.4L0.0,71.3" fill="none" stroke-width="2.4"/><path d="M0.0,-159.4L71.3,-123.8L71.3,-44.1L0.0,-8.4L-71.3,-44.1L-71.3,-123.8Z" fill="var(--paper)" stroke-width="5"/><path d="M-71.3,-123.8L0.0,-88.1L71.3,-123.8" fill="none" stroke-width="2.4"/><path d="M0.0,-88.1L0.0,-8.4" fill="none" stroke-width="2.4"/><path d="M-71.3,-44.1L0.0,-8.4L0.0,71.3L-71.3,106.9L-142.6,71.3L-142.6,-8.4Z" fill="var(--paper)" stroke-width="5"/><path d="M-142.6,-8.4L-71.3,27.2L0.0,-8.4" fill="none" stroke-width="2.4"/><path d="M-71.3,27.2L-71.3,106.9" fill="none" stroke-width="2.4"/><path d="M71.3,-44.1L142.6,-8.4L142.6,71.3L71.3,106.9L0.0,71.3L0.0,-8.4Z" fill="var(--paper)" stroke-width="5"/><path d="M0.0,-8.4L71.3,27.2L142.6,-8.4" fill="none" stroke-width="2.4"/><path d="M71.3,27.2L71.3,106.9" fill="none" stroke-width="2.4"/><path d="M-71.3,-123.8L0.0,-88.1L0.0,-8.4L-71.3,27.2L-142.6,-8.4L-142.6,-88.1Z" fill="var(--paper)" stroke-width="5"/><path d="M-142.6,-88.1L-71.3,-52.5L0.0,-88.1" fill="none" stroke-width="2.4"/><path d="M-71.3,-52.5L-71.3,27.2" fill="none" stroke-width="2.4"/><path d="M71.3,-123.8L142.6,-88.1L142.6,-8.4L71.3,27.2L0.0,-8.4L0.0,-88.1Z" fill="var(--paper)" stroke-width="5"/><path d="M0.0,-88.1L71.3,-52.5L142.6,-88.1" fill="none" stroke-width="2.4"/><path d="M71.3,-52.5L71.3,27.2" fill="none" stroke-width="2.4"/><path d="M0.0,-8.4L71.3,27.2L71.3,106.9L0.0,142.6L-71.3,106.9L-71.3,27.2Z" fill="var(--paper)" stroke-width="5"/><path d="M-71.3,27.2L0.0,62.9L71.3,27.2" fill="none" stroke-width="2.4"/><path d="M0.0,62.9L0.0,142.6" fill="none" stroke-width="2.4"/><g class="last"><path d="M0.0,-171.3L71.3,-135.7L71.3,-55.9L0.0,-20.3L-71.3,-55.9L-71.3,-135.7Z" fill="var(--red)" stroke-width="5"/><path d="M-71.3,-135.7L0.0,-100.0L71.3,-135.7" fill="none" stroke-width="2.4"/><path d="M0.0,-100.0L0.0,-20.3" fill="none" stroke-width="2.4"/></g></g></svg></div>
+		<div class="say"><h2>Rootkitlings <svg class="go" viewBox="0 0 17 14" aria-hidden="true"><path d="M1 7H15M9 1L15 7L9 13"/></svg></h2><p>Build a Linux kernel rootkit one mechanism at a time.</p><p class="soft">35 exercises, rustlings style.</p></div>
+	</a>
+	</div>
+</main>
+
+<footer>
+	<div class="wrap">
+		<p>Only use these techniques on computers that you own or have permission to test.</p>
+		<p class="links"><a href="https://github.com/learnrootkits/rootkitlings/issues">Report a problem</a> <span>Made by <a href="https://github.com/KazeTachinuu">KazeTachinuu</a></span></p>
+	</div>
+</footer>
+
+<script>
+setTheme(current());
+document.querySelector('.theme').addEventListener('click', () => {
+	saved = current() === 'dark' ? 'light' : 'dark';
+	try { localStorage.theme = saved; } catch {}
+	setTheme(saved);
+});
+</script>
+</body>
+</html>

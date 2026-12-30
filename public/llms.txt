@@ -1,0 +1,10 @@
+# Learn Rootkits
+
+> Build a Linux kernel rootkit, then learn to catch it. A free, open set of materials: a book that explains each mechanism and 35 hands-on exercises that run in a disposable virtual machine. For education and authorized testing only.
+
+## Sites
+- [The Rootkit Book](https://book.learnrootkits.com/): the written guide, one mechanism per page.
+- [Rootkitlings exercises](https://rootkitlings.com/): 35 checked exercises, rustlings style.
+
+## Source
+- [rootkitlings on GitHub](https://github.com/learnrootkits/rootkitlings): the exercise runner and course.
