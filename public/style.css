@@ -42,7 +42,7 @@ h1 { margin: clamp(0rem, 2vh, 1.5rem) 0 0 -0.04em; font-size: clamp(3.25rem, min
 .card { display: flex; flex-direction: column; border: 4px solid var(--ink); text-decoration: none; }
 .art { flex: 1 1 8rem; position: relative; }
 .art svg { position: absolute; inset: 21% 0 8%; width: 100%; height: 71%; overflow: visible; }
-.art .cube { inset: 9% 0 4%; height: 87%; }
+.art .tiles { inset: 12% 0 6%; height: 82%; }
 .say { padding: 0 1.75rem 1.4rem; }
 h2 { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.2rem; font-size: 1.75rem; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; }
 .go { width: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2.6; transition: transform 0.2s; }
@@ -58,7 +58,7 @@ h2 { display: flex; align-items: center; justify-content: space-between; margin-
 }
 .last { transition: transform var(--spring); }
 .card:is(:hover, :focus-visible) .cover { --open: 15deg; }
-.card:is(:hover, :focus-visible) .last { transform: translateY(83.2px); }
+.card:is(:hover, :focus-visible) .last { transform: translateY(-12px); }
 .card:is(:hover, :focus-visible) .go { color: var(--red); transform: translateX(4px); }
 @media (prefers-reduced-motion: reduce) { .cover, .last, .go { transition: none; } }
 
@@ -88,7 +88,7 @@ footer a:hover { color: var(--red); }
 @media (max-width: 40rem), (max-height: 30rem) {
 	.card { flex-direction: row; align-items: center; }
 	.art { flex: 0 0 35%; align-self: stretch; }
-	.art svg, .art .cube { inset: 8% 0 8% 12%; width: 88%; height: 84%; }
+	.art svg, .art .tiles { inset: 8% 0 8% 12%; width: 88%; height: 84%; }
 	.say { flex: 1; padding: 0.7rem 0.9rem; }
 	h2 { font-size: 1.25rem; }
 	.go { display: none; }
