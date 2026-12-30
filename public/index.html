@@ -10,7 +10,10 @@
 <script>
 // Runs before the page is drawn, so that it never flashes in the wrong theme. The system decides until the visitor does.
 const system = matchMedia('(prefers-color-scheme: dark)');
-let saved; try { saved = localStorage.theme; } catch {}
+// The choice is shared with book.learnrootkits.com through a cookie on the parent domain.
+const readShared = () => { const m = document.cookie.match(/(?:^|;\s*)rk-theme=(light|dark)/); return m && m[1]; };
+const writeShared = (t) => { const dom = location.hostname.endsWith('learnrootkits.com') ? '; domain=learnrootkits.com' : ''; document.cookie = `rk-theme=${t}${dom}; path=/; max-age=31536000; samesite=lax`; };
+let saved = readShared(); if (!saved) { try { saved = localStorage.theme; } catch {} }
 function setTheme(theme) {
 	document.documentElement.dataset.theme = theme;
 	for (const meta of document.querySelectorAll('[name=theme-color]')) meta.content = theme === 'dark' ? '#15161a' : '#ffffff';
@@ -76,6 +79,7 @@ setTheme(current());
 document.querySelector('.theme').addEventListener('click', () => {
 	saved = current() === 'dark' ? 'light' : 'dark';
 	try { localStorage.theme = saved; } catch {}
+	writeShared(saved);
 	setTheme(saved);
 });
 </script>
